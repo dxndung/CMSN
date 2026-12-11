@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1a0b2e">
+  <title>Happy Birthday 🎂</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Ánh sáng nền -->
+  <div class="bg-glow g1"></div>
+  <div class="bg-glow g2"></div>
+  <div class="bg-glow g3"></div>
+
+  <!-- Hạt / confetti / icon bay -->
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <!-- Tiêu đề -->
+  <header class="title" id="title">
+    <h1 id="heading" aria-label="Happy Birthday"></h1>
+    <p id="subtitle"></p>
+  </header>
+
+  <!-- Khu vực ảnh bay -->
+  <main id="stage" aria-label="Những khoảnh khắc đáng nhớ"></main>
+
+  <!-- Nút bật/tắt nhạc -->
+  <button id="musicBtn" class="music-btn" type="button" aria-label="Bật/tắt nhạc" title="Bật/tắt nhạc">🔇</button>
+  <audio id="bgm" src="music.mp3" loop preload="auto"></audio>
+
+  <!-- Thông báo nhỏ -->
+  <div id="notice" class="notice" hidden></div>
+
+  <!-- Màn hình chờ -->
+  <section id="intro" class="intro">
+    <div class="intro-stars" aria-hidden="true"></div>
+    <div class="intro-inner">
+      <div class="gift" aria-hidden="true">🎁</div>
+      <h2>Có một món quà dành cho bạn</h2>
+      <p>Bật loa lên và nhấn nút bên dưới nhé</p>
+      <button id="startBtn" class="start-btn" type="button">✨ Mở Quà ✨</button>
+    </div>
+  </section>
+
+  <!-- Khung xem ảnh phóng to -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <div class="lb-backdrop"></div>
+    <div class="lb-rays" aria-hidden="true"></div>
+    <button class="lb-close" type="button" aria-label="Đóng">✕</button>
+    <button class="lb-nav lb-prev" type="button" aria-label="Ảnh trước">‹</button>
+    <button class="lb-nav lb-next" type="button" aria-label="Ảnh sau">›</button>
+    <figure class="lb-card">
+      <div class="lb-frame">
+        <img class="lb-img" alt="">
+        <figcaption class="lb-wish"></figcaption>
+      </div>
+      <div class="lb-count"></div>
+    </figure>
+  </div>
+
+  <!-- Lớp hiệu ứng phía trên cùng (tim, pháo giấy, vệt lấp lánh) -->
+  <canvas id="fxTop" aria-hidden="true"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
